@@ -1,0 +1,35 @@
+{
+  "name": "iu3-site",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm run build:api && node server/start.mjs --dev",
+    "build": "npm run build:api && next build",
+    "start": "node server/start.mjs",
+    "lint": "eslint",
+    "build:api": "tsc -p server/tsconfig.json",
+    "test": "npm run build:api && node --test tests/buddy.test.mjs",
+    "setup": "node server/setup.mjs",
+    "gigachat": "node server/start.mjs --gigachat",
+    "index": "npm run build:api && node ml/index.mjs",
+    "model": "node ml/download.mjs",
+    "evaluate": "node tests/evaluate.mjs",
+    "test:ml": "node --test tests/ml.test.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^1.21.0",
+    "next": "16.2.9",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.9",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

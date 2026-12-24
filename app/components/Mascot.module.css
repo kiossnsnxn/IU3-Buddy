@@ -1,0 +1,156 @@
+/* Фирменный объёмный знак Buddy. */
+.mascot {
+  position: relative;
+  width: 180px;
+  height: 143px;
+  display: grid;
+  place-items: center;
+  margin: 0 0 6px;
+}
+.mascot::before {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  width: 85px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22459d26;
+  filter: blur(6px);
+}
+.robot {
+  width: 118px;
+  height: 88px;
+  position: relative;
+  transform: rotate(-8deg);
+  animation: bob 5s ease-in-out infinite;
+}
+.head {
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 45% 45% / 55% 55% 45% 45%;
+  background: radial-gradient(
+    ellipse at 22% 13%,
+    #e2ebff 0%,
+    #89b4ff 6%,
+    #4584ff 21%,
+    #2865fa 45%,
+    #174cda 72%,
+    #0d36af 92%
+  );
+  box-shadow:
+    inset 1px 2px 3px #c5deffcc,
+    inset -3px -6px 5px #1433ac99,
+    inset 0 -3px 2px #6ea0ff,
+    0 8px 14px -9px #142d79a6;
+}
+.visor {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 11px;
+  position: absolute;
+  inset: 17px 9px 10px 13px;
+  border-radius: 48% 48% 44% 44% / 56% 55% 44% 44%;
+  background: radial-gradient(ellipse at 42% 0, #445b8c, #14203f 48%, #0c1230 75%);
+  box-shadow:
+    inset 0 3px 5px #070f2b,
+    0 2px 2px #89b8ff,
+    0 -1px 2px #061954;
+}
+.visor span {
+  width: 9px;
+  height: 21px;
+  border-radius: 12px;
+  background: #d4fbff;
+  box-shadow:
+    inset 0 -3px 4px #61beff,
+    0 0 9px #5fb4ff;
+  animation: blink 5s infinite;
+}
+.visor i {
+  width: 14px;
+  height: 8px;
+  margin-top: 15px;
+  border: 3px solid #acf2ff;
+  border-radius: 0 0 13px 13px;
+  border-top: none;
+  box-shadow: 0 2px 3px #2f80e655;
+}
+.aerial {
+  position: absolute;
+  left: 54%;
+  width: 6px;
+  height: 25px;
+  top: -17px;
+  background: linear-gradient(90deg, #324f9b, #6592ff, #1e49cd);
+  transform: rotate(8deg);
+}
+.aerial::after,
+.ears:after,
+.ears:before {
+  content: "";
+  position: absolute;
+  display: block;
+  background: radial-gradient(circle at 35% 20%, #b4d7ff, #4886ff 27%, #1245cf 74%, #153a99);
+  box-shadow: inset 0 1px 2px #b1d5ff;
+}
+.aerial::after {
+  height: 17px;
+  width: 17px;
+  left: -6px;
+  top: -6px;
+  border-radius: 50%;
+}
+.ears::before,
+.ears::after {
+  width: 24px;
+  height: 39px;
+  top: 34px;
+  border-radius: 14px;
+}
+.ears::before {
+  left: -8px;
+}
+.ears::after {
+  right: -8px;
+}
+.starA,
+.starB {
+  position: absolute;
+  color: #416fff;
+}
+.starA {
+  width: 22px;
+  height: 22px;
+  right: 1px;
+  top: 8px;
+}
+.starB {
+  width: 14px;
+  height: 14px;
+  left: 2px;
+  bottom: 16px;
+  color: #85abff;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-5px) rotate(-4deg);
+  }
+}
+@keyframes blink {
+  0%,
+  45%,
+  49%,
+  100% {
+    transform: scaleY(1);
+  }
+  47% {
+    transform: scaleY(0.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .robot,
+  .visor span {
+    animation: none;
+  }
+}

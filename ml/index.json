@@ -1,0 +1,7 @@
+{
+  "sha256": "4e8191a28d4c6eacfa4e736c8641b422c73dd5bb1c4e93819d5cef1d93584ee3",
+  "fingerprint": "a73bff5d0ef014aeeb0c690924bd50ccfb55faf555c123a9ee700abba1d36b4a",
+  "count": 288,
+  "dimensions": 384,
+  "model": "Xenova/multilingual-e5-small"
+}

@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+/* Оригинальный display-шрифт макета. Лежит в /public/fonts/.
+   В макете заголовки набраны начертанием Medium — оно и отдаётся для
+   обычных весов; Bold подключён для мест, где явно задан жирный. */
+@font-face {
+  font-family: "Druk Text Wide Cyr";
+  src: url("/fonts/DrukTextWideCyr-Medium.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Druk Text Wide Cyr";
+  src: url("/fonts/DrukTextWideCyr-Bold.woff2") format("woff2");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Текстовый шрифт макета. Есть только Regular — веса 600+ браузер
+   доводит синтетически, чтобы сохранить рисунок букв. */
+@font-face {
+  font-family: "ALS Sector";
+  src: url("/fonts/ALSSector-Regular.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /* Цвета из дизайн-токенов Figma */
+  --color-primary: #2a63f6;
+  --color-primary-hover: #1d52da;
+  --color-ink: #1a1a1f;
+  --color-light-blue: #0088ff;
+  --color-gray: #f6f6f6;
+  --color-dim: #f6f6f6;
+  --color-muted: #aaa5b0;
+  --color-paper: #fcfcfc;
+
+  /* Семейства шрифтов: сначала оригинал из макета, затем бесплатный фолбэк */
+  --font-display: "Druk Text Wide Cyr", "Arial Black",
+    sans-serif;
+  --font-body: "ALS Sector", system-ui, sans-serif;
+
+  /* Скругления из макета */
+  --radius-card: 20px;
+  --radius-pill: 999px;
+
+  /* Контейнер контента (1280px в макете 1440px) */
+  --spacing-container: 1280px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Заголовочный (display) шрифт */
+.font-display {
+  font-family: var(--font-display);
+}
+
+@layer components {
+  /* Центрированный контейнер контента шириной до 1280px с боковыми отступами */
+  .container-x {
+    width: 100%;
+    max-width: calc(var(--spacing-container) + 2 * 1.25rem);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+}
+
+/*
+  Бесконечная «бегущая лента» (логотипы компаний). В разметке набор элементов
+  продублирован дважды, поэтому сдвиг ровно на -50% ширины дорожки замыкает
+  цикл без рывка. Отступ между плитками задаётся margin'ом (не gap): так
+  половина дорожки — это ровно один набор вместе с его отступами.
+*/
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-x var(--marquee-duration, 50s) linear infinite;
+}
+
+/* Если пользователь просил уменьшить движение — лента не едет, но её можно листать */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/*
+  Раздел «Выдающиеся выпускники»: по дорожкам печатной платы в hero пробегают
+  импульсы — отсылка к профилю кафедры (микропроцессорная техника, ПЛИС, сети).
+  Реализация: пунктир длиной в короткий сегмент, который едет вдоль пути.
+*/
+@keyframes trace-pulse {
+  from {
+    stroke-dashoffset: 640;
+  }
+  to {
+    stroke-dashoffset: -640;
+  }
+}
+
+.trace-pulse {
+  stroke-dasharray: 46 594;
+  animation: trace-pulse var(--pulse-duration, 7s) linear infinite;
+  animation-delay: var(--pulse-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace-pulse {
+    animation: none;
+    opacity: 0.35;
+  }
+}
+
+/* Аккуратные фокус-кольца для доступности */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Убираем стандартную серую подсветку тапа — даём свой отклик ниже */
+a,
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/*
+  Тактильный отклик на тач-устройствах: :hover там не срабатывает,
+  поэтому при нажатии на ссылки/кнопки/карточки даём явный отклик.
+*/
+@media (hover: none) {
+  a:active,
+  button:active,
+  [role="button"]:active {
+    opacity: 0.6;
+    transition: opacity 0.06s ease;
+  }
+}
+
+/*
+  Пасхалка с мыслителем (ThinkerEasterEgg): покачивание статуи на клик
+  и оверлей «Разблокировано!» с конфетти.
+*/
+/* --egg-amp растёт с каждым кликом (1 на пятом, 6 на десятом):
+   угол, сдвиг и «вздох» масштаба умножаются на него */
+@keyframes egg-wobble {
+  0% { transform: none; }
+  20% { transform: translateX(calc(var(--egg-amp) * -3px)) rotate(calc(var(--egg-amp) * -1.4deg)) scale(calc(1 + var(--egg-amp) * 0.012)); }
+  45% { transform: translateX(calc(var(--egg-amp) * 2.5px)) rotate(calc(var(--egg-amp) * 1.1deg)) scale(calc(1 + var(--egg-amp) * 0.008)); }
+  70% { transform: translateX(calc(var(--egg-amp) * -1.2px)) rotate(calc(var(--egg-amp) * -0.5deg)); }
+  100% { transform: none; }
+}
+.egg-wobble {
+  animation: egg-wobble calc(0.3s + var(--egg-amp) * 0.04s) ease-out;
+}
+
+@keyframes egg-overlay {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.egg-overlay {
+  animation: egg-overlay 0.25s ease-out both;
+}
+
+@keyframes egg-card {
+  0% { opacity: 0; transform: scale(0.4) rotate(-8deg); }
+  60% { opacity: 1; transform: scale(1.08) rotate(2deg); }
+  80% { transform: scale(0.97) rotate(-1deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+.egg-card {
+  animation: egg-card 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.1s both;
+}
+
+@keyframes egg-lock {
+  0%, 100% { transform: rotate(0) scale(1); }
+  20% { transform: rotate(-18deg) scale(1.15); }
+  40% { transform: rotate(14deg) scale(1.15); }
+  60% { transform: rotate(-8deg) scale(1.05); }
+}
+.egg-lock {
+  animation: egg-lock 0.9s ease-in-out 0.5s both;
+  box-shadow: 0 0 0 0 rgb(42 99 246 / 0.5);
+}
+
+@keyframes egg-confetti {
+  from { transform: translate(0, 0) rotate(0); opacity: 1; }
+  to { transform: translate(var(--drift), 110vh) rotate(var(--spin)); opacity: 0.9; }
+}
+.egg-confetti {
+  animation: egg-confetti 2.4s cubic-bezier(0.25, 0.6, 0.5, 1) both;
+}
+
+@keyframes egg-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.egg-progress > span {
+  transform-origin: left;
+  animation: egg-progress 2.8s linear both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .egg-wobble,
+  .egg-card,
+  .egg-lock,
+  .egg-confetti {
+    animation: none;
+  }
+  .egg-confetti {
+    display: none;
+  }
+}
